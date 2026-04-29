@@ -1,6 +1,6 @@
-let generateButtonEl = document.querySelector("#generateButton-el")
-let generatedColorEl = document.querySelector("#generatedColor-el")
-let hexColorCodeEl = document.querySelector("#hexColorCode-el")
+const generateButtonEl = document.querySelector("#generateButton-el")
+const generatedColorEl = document.querySelector("#generatedColor-el")
+const hexColorCodeEl = document.querySelector("#hexColorCode-el")
 
 let letter = "123456789abcdef"
 let randomLetter = ""
@@ -15,3 +15,15 @@ function generateHexCode() {
 
     generatedColorEl.style.background = hexColorCodeEl.textContent
 }
+
+hexColorCodeEl.addEventListener('click', () => {
+    const hexCodeText = hexColorCodeEl.textContent
+
+    navigator.clipboard.writeText(hexCodeText)
+    .then(() => {
+        alert("Hex code copiado: " + hexCodeText)
+    })
+    .catch(err => {
+        console.error("Falha ao copiar", err)
+    })
+})
